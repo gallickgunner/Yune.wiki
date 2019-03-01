@@ -12,18 +12,18 @@ Yune doesn't currently support a build system like Cmake. If you are still inter
 
 4. Now all you have to do is gather your libraries in your respective folders. Note that nanogui comes with GLFW, Glad and Eigen. Now open up your IDE and add the following paths in your include directory lists
 
-`.../nanogui/ext/eigen/`
-`.../nanogui/ext/glad/include`
-`.../nanogui/ext/glfw/include`
-`.../<Compiled-FreeImage-dir/<dir-that-contains-FreeImage.h>`
-`.../<OpenCL headers>/
+* `.../nanogui/ext/eigen/`
+* `.../nanogui/ext/glad/include`
+* `.../nanogui/ext/glfw/include`
+* `.../<Compiled-FreeImage-dir/<dir-that-contains-FreeImage.h>`
+* `.../<OpenCL headers>/`
 
 5. Also add the paths to `nanogui.dll`, `nanogui.dll.a`, `FreeImage.dll` and `OpenCL.lib` to your linker paths. And add `-lopengl32` to your linker options.
 
 6. Make sure to add the following global defines. The OpenCL ones are optional (The project already defines both as `120`)
 
-`CL_MINIMUM_OPENCL_VERSION=xxx` ( Should be `110` or higher)
-`CL_TARGET_OPENCL_VERSION=xxx`  ( Should be `110` or higher)
-`EIGEN_DONT_ALIGN`
+* `CL_MINIMUM_OPENCL_VERSION=xxx` ( Should be `110` or higher)
+* `CL_TARGET_OPENCL_VERSION=xxx`  ( Should be `110` or higher)
+* `EIGEN_DONT_ALIGN`
 
 That's it you are done. The IDE should compile the project now.
