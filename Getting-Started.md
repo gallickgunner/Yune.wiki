@@ -15,7 +15,7 @@ Yune doesn't currently support a build system like Cmake. If you are still inter
 * `.../nanogui/ext/eigen/`
 * `.../nanogui/ext/glad/include`
 * `.../nanogui/ext/glfw/include`
-* `.../<Compiled-FreeImage-dir/<dir-that-contains-FreeImage.h>`
+* `.../<directory-that-contains-FreeImage.h>`
 * `.../<OpenCL headers>/`
 
 5. Also add the paths to `nanogui.dll`, `nanogui.dll.a`, `FreeImage.dll` and `OpenCL.lib` to your linker paths. And add `-lopengl32` to your linker options.
