@@ -22,4 +22,12 @@ Yune is based on a mega-kernel approach. This means a single kernel is responsib
 However, Yune supports launching the same mega-kernel in multiple instances. By default, Yune divides the image into 4 blocks. The kernel file provided is then launched for those 4 blocks hence 4 kernel launches. This has its own overhead and almost always decreases FPS, however has one significant advantage. If one single kernel instance, takes more than `16.666 ms`  ( < 60FPS),  normally the GUI will start going unresponsive and in extreme cases ` > 3-5 sec` windows may terminate the program altogether (on single GPU systems) since the GPU is busy executing the kernel and has no time to update the display. 
 In this case, increasing the block size, reduces the execution time of a single kernel instance to avoid the above scenario. However, this feature is only supported for the Rendering Kernel, not for Post-processing.
 
-Yune also wil not be able to exploit Multiple GPUs to avoid the above scenario. This is because the OpenCL context is shared with the OpenGL one and this happens to be the one which drives your display. So Yune will always select the GPU which is your primary and driving the display. This may or may not be true as I haven't checked it.
+However both the rendering and post-processing kernels' workgroup sizes can be set through GUI. This can be used to come up with different ways to run the same kernel. The default kernels launch as many work items as there are pixels in the image or in a single block (if block size > 1). This means a local workgroup deals with an even smaller block of pixels (64 or 256, for e.g).
+
+*Note: Yune will probably not be able to exploit Multiple GPUs to avoid the above scenario. This is because the OpenCL context is shared with the OpenGL one and this happens to be the one which drives your display. So Yune will always select the GPU which is your primary and driving the display. This may or may not be true as I haven't checked it.*
+
+## Misc Options
+
+Yune also creates a SAH-based BVH whenever you load an OBJ file. You can change the number of bins used in the algorithm, or disable the creation of BVH altogether through the settings panel. 
+
+The ***Save Image at Samples*** option allows you to save images at specific samples per pixel. Currently Yune advances sample count by 1 after one whole frame is processed. This means if you use more than 1 sample per pixel the meter will show incorrect readings. (TODO).
