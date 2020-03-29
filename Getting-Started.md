@@ -1,6 +1,3 @@
-
-Welcome to the Yune wiki!
-
 Yune doesn't currently support a build system like Cmake or any makefile. If you are still interested in compiling it, you'll have to either compile GLFW yourself or get pre-compiled binaries from the repo and hook up everything inside an IDE. I've listed some steps down below, hope you'll find it useful.
 
  1. The program has 6 main dependencies. These are GLFW, GLAD, GLM, Dear-ImGui (which is provided automatically), stb_image_write and OpenCL. Get `GLFW` from the official repo and either compile it through Cmake or use the precompiled binaries provided. Next generate a `glad` loader from the webservice (link given on their site). You need the loader for OpenGL version 3.3, compatibility profile and make sure not to check ***Omit KHR***. Next get `stb_image_write` and `glm` which are both header only.   
