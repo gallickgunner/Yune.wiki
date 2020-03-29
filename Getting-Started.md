@@ -24,12 +24,11 @@ Yune doesn't currently support a build system like Cmake or any makefile. If you
      The rest of the files should be accessed directly with no specific folder to look into. For example, 
      `#include "imgui.h"`  
 
-3. Now add the paths to `libglfw3dll.a` and `OpenCL.lib` to your linker paths and select these files in linker settings. And add `-lopengl32` to your linker options.
+ 3. Now add the paths to `libglfw3dll.a` and `OpenCL.lib` to your linker paths and select these files in linker settings. And add `-lopengl32` to your linker options.
 
- 11. You can add these global defines (optional).
-
- 12. `CL_MINIMUM_OPENCL_VERSION=xxx` ( Should be `110` or higher, default `120`)
- 13. `CL_TARGET_OPENCL_VERSION=xxx`  ( Should be `110` or higher, default `120`)
- 14. `GLFW_DLL` (If using GLFW as a dynamic library)
+ 4. You can add these global defines (optional).
+	 * `CL_MINIMUM_OPENCL_VERSION=xxx` ( Should be `110` or higher, default `120`)
+	 * `CL_TARGET_OPENCL_VERSION=xxx`  ( Should be `110` or higher, default `120`)
+	 * `GLFW_DLL` (If using GLFW as a dynamic library)
 
 That's it you are done. The project should compile now. If you still got any issues, you can open an issue here.
